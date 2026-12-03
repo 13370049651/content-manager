@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>内容推荐平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f5f5;
+            padding-bottom: 70px;
+        }
+
+        /* 顶部搜索栏 */
+        .top-bar {
+            background: white;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: #f5f5f5;
+            border-radius: 25px;
+        }
+
+        .search-bar svg {
+            width: 20px;
+            height: 20px;
+            fill: #999;
+        }
+
+        .search-bar .site-name {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .top-bar .icon-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* 头部区域 */
+        .header-section {
+            background: linear-gradient(135deg, #E8E0FF 0%, #D4EDFF 100%);
+            margin: 15px;
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+        }
+
+        .update-badge {
+            display: inline-block;
+            color: #6B4FFF;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .header-section h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .header-section p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #10B981;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        /* 搜索输入框 */
+        .search-input-section {
+            margin: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* 推荐横向滚动 */
+        .recommend-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 15px;
+            scrollbar-width: none;
+        }
+
+        .recommend-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .recommend-card {
+            min-width: 280px;
+            height: 140px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .recommend-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recommend-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #10B981;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+        }
+
+        /* 搜索输入框 */
+        .search-input-section {
+            margin: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* 推荐横向滚动 */
+        .recommend-scroll {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 15px;
+            scrollbar-width: none;
+        }
+
+        .recommend-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .recommend-card {
+            min-width: 280px;
+            height: 140px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .recommend-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recommend-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+
+        /* 分类标签 */
+        .category-tabs {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            overflow-x: auto;
+            align-items: center;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: #EDE9FF;
+            color: #6B4FFF;
+            font-weight: 500;
+        }
+
+        .refresh-btn {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .content-count {
+            padding: 0 15px;
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* 内容卡片列表 */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(calc(50% - 20px), 1fr));
+            gap: 15px;
+            padding: 0 15px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+
+        .card-type {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #333;
+            margin-bottom: 10px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .card-action {
+            color: #6B4FFF;
+            font-weight: 500;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            color: #6B4FFF;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 600px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <div class="header-section">
+        <div class="update-badge">内容持续更新</div>
+        <h1>内容推荐</h1>
+        <p>为你随机推荐视频与文章，下拉刷新可换一批</p>
+        <div class="action-buttons">
+            <button class="btn btn-primary">
+                <span>👥</span>
+                吃瓜群
+            </button>
+            <button class="btn btn-secondary">
+                <span>⭐</span>
+                收藏
+            </button>
+        </div>
+    </div>
+
+    <!-- 搜索输入框 -->
+    <div class="search-input-section">
+        <input type="text" class="search-input" placeholder="输入标题搜索视频或文章">
+        <button class="search-btn">搜索</button>
+    </div>
+
+    <!-- 推荐横向滚动 -->
+    <div class="recommend-scroll">
+        <div class="recommend-card">
+            <div class="recommend-badge">推荐</div>
+            <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: bold;">热门推荐</div>
+        </div>
+        <div class="recommend-card">
+            <div class="recommend-badge">推荐</div>
+            <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; font-weight: bold;">精选内容</div>
+        </div>
+    </div>
+
+    <!-- 分类标签 -->
+    <!-- 分类标签 -->
+    <div class="category-tabs">
+        <button class="tab active">推荐</button>
+        <button class="tab">视频</button>
+        <button class="tab">文章</button>
+        <button class="refresh-btn">
+            <span>🔄</span>
+            换一批
+        </button>
+    </div>
+
+    <div class="content-count">共 89 条推荐内容</div>
+
+    <!-- 内容卡片 -->
+    <div class="content-grid">
+        <div class="content-card">
+            <div class="card-image">
+                <div class="card-type">文章</div>
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">📰</div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">科技前沿：人工智能如何改变我们的生活</div>
+                <div class="card-footer">
+                    <span>2026-12-02 更新</span>
+                    <span class="card-action">打开 ›</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-image">
+                <div class="card-type">视频</div>
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">🎬</div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">美食探店：藏在巷子里的宝藏小店</div>
+                <div class="card-footer">
+                    <span>2026-12-02 更新</span>
+                    <span class="card-action">打开 ›</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-image">
+                <div class="card-type">文章</div>
+                <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">✈️</div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">旅行攻略：周末两日游最佳目的地推荐</div>
+                <div class="card-footer">
+                    <span>2026-12-02 更新</span>
+                    <span class="card-action">打开 ›</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-image">
+                <div class="card-type">视频</div>
+                <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">🎵</div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">音乐分享：本周热门歌曲榜单</div>
+                <div class="card-footer">
+                    <span>2026-12-02 更新</span>
+                    <span class="card-action">打开 ›</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-image">
+                <div class="card-type">文章</div>
+                <div style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">💼</div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">职场干货：如何提升工作效率的10个小技巧</div>
+                <div class="card-footer">
+                    <span>2026-12-01 更新</span>
+                    <span class="card-action">打开 ›</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="card-image">
+                <div class="card-type">视频</div>
+                <div style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); height: 100%; display: flex; align-items: center; justify-content: center; color: #666; font-size: 24px;">🏃</div>
+            </div>
+            <div class="card-content">
+                <div class="card-title">健身教程：居家锻炼15分钟燃脂计划</div>
+                <div class="card-footer">
+                    <span>2026-12-01 更新</span>
+                    <span class="card-action">打开 ›</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 云端数据库配置
+        let config = JSON.parse(localStorage.getItem('dbConfig')) || {
+            supabaseUrl: '',
+            supabaseKey: ''
+        };
+
+        let allContents = [];
+
+        // 页面加载时获取云端数据
+        window.addEventListener('DOMContentLoaded', function() {
+            loadCloudContent();
+        });
+
+        // 从云端加载内容
+        async function loadCloudContent() {
+            if (!config.supabaseUrl || !config.supabaseKey) {
+                console.log('未配置云端数据库，显示默认内容');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${config.supabaseUrl}/rest/v1/contents?order=created_at.desc&limit=50`, {
+                    headers: {
+                        'apikey': config.supabaseKey,
+                        'Authorization': `Bearer ${config.supabaseKey}`
+                    }
+                });
+
+                if (response.ok) {
+                    allContents = await response.json();
+                    console.log('从云端加载了', allContents.length, '条内容');
+                    renderContents(allContents);
+                    updateCount(allContents.length);
+                }
+            } catch (error) {
+                console.error('加载云端内容失败:', error);
+            }
+        }
+
+        // 渲染内容卡片
+        function renderContents(contents) {
+            const container = document.querySelector('.content-grid');
+            if (!contents || contents.length === 0) return;
+
+            container.innerHTML = '';
+
+            contents.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'content-card';
+                
+                const isEmoji = item.image_url && (item.image_url.length <= 2);
+                const bgColors = [
+                    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                    'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+                    'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
+                ];
+                const randomBg = bgColors[Math.floor(Math.random() * bgColors.length)];
+
+                const imageContent = isEmoji 
+                    ? `<div style="background: ${randomBg}; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">${item.image_url}</div>`
+                    : `<img src="${item.image_url}" alt="${item.title}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.parentElement.innerHTML='<div style=\\'background: ${randomBg}; height: 100%; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;\\'>🖼️</div>'">`;
+
+                card.innerHTML = `
+                    <div class="card-image">
+                        <div class="card-type">${item.type === 'video' ? '视频' : '文章'}</div>
+                        ${imageContent}
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-footer">
+                            <span>${item.date || '最近更新'}</span>
+                            <span class="card-action">打开 ›</span>
+                        </div>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => {
+                    showContentDetail(item);
+                });
+                
+                container.appendChild(card);
+            });
+        }
+
+        // 更新内容数量
+        function updateCount(count) {
+            const countEl = document.querySelector('.content-count');
+            if (countEl) {
+                countEl.textContent = `共 ${count} 条推荐内容`;
+            }
+        }
+
+        // 显示内容详情
+        function showContentDetail(item) {
+            alert(`标题: ${item.title}\n\n类型: ${item.type === 'video' ? '视频' : '文章'}\n\n描述: ${item.description || '暂无描述'}`);
+        }
+
+        // 标签切换
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const type = this.textContent.trim();
+                filterContent(type);
+            });
+        });
+
+        // 筛选内容
+        function filterContent(type) {
+            if (allContents.length === 0) return;
+
+            if (type === '推荐') {
+                renderContents(allContents);
+            } else if (type === '视频') {
+                renderContents(allContents.filter(c => c.type === 'video'));
+            } else if (type === '文章') {
+                renderContents(allContents.filter(c => c.type === 'article'));
+            }
+        }
+
+        // 换一批
+        document.querySelector('.refresh-btn').addEventListener('click', function() {
+            this.style.transform = 'rotate(360deg)';
+            this.style.transition = 'transform 0.5s';
+            setTimeout(() => {
+                this.style.transform = 'rotate(0deg)';
+            }, 500);
+            
+            // 重新加载内容
+            loadCloudContent();
+        });
+
+        // 搜索功能
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const keyword = document.querySelector('.search-input').value.trim();
+            if (keyword) {
+                searchContent(keyword);
+            }
+        });
+
+        // 搜索内容
+        function searchContent(keyword) {
+            if (allContents.length === 0) {
+                alert('暂无可搜索的内容');
+                return;
+            }
+
+            const results = allContents.filter(item => 
+                item.title.toLowerCase().includes(keyword.toLowerCase()) ||
+                (item.description && item.description.toLowerCase().includes(keyword.toLowerCase()))
+            );
+
+            if (results.length > 0) {
+                renderContents(results);
+                updateCount(results.length);
+            } else {
+                alert(`未找到包含 "${keyword}" 的内容`);
+            }
+        }
+
+        // 回车搜索
+        document.querySelector('.search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>
