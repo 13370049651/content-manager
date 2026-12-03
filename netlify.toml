@@ -1,0 +1,29 @@
+----toml-----
+# Netlify 配置 —— content-manager
+# 纯静态站点，发布仓库根目录
+
+[build]
+  publish = "."
+  command = ""
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ---------- 安全响应头 ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# ---------- HTML 不缓存，改完立即生效 ----------
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---------- Markdown 按纯文本返回 ----------
+[[headers]]
+  for = "/*.md"对于 = "/*.md"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
