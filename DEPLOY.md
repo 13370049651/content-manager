@@ -1,77 +1,80 @@
-# 部署到 xs03.asia（域名已就绪）
+# 部署到 xs03.asia（更新版）
 
-## 域名当前状态（2026-12-06 已核实）
+## 当前状态（2026-12-07 已核实）
 
 | 项 | 状态 |
 | --- | --- |
-| 域名 | xs03.asia |
-| 状态 | **正常**（clientHold / serverHold 已解除） |
-| 实名认证 | ✅ 成功（身份证认证） |
-| 联系人邮箱 | ✅ 已验证 |
-| 注册商 / DNS | 阿里云 HiChina / dns19、dns20.hichina.com |
-| 到期 | 2027-12-06（建议加长，.asia 续费不便宜） |
-| 当前解析 | **无任何解析记录** —— 下面配完就有了 |
+| 域名 | xs03.asia ✅ 实名通过、邮箱已验证、解析已指向 GitHub Pages |
+| 展示页 | ✅ https://xs03.asia 正常（200） |
+| 后台 | ✅ https://xs03.asia/admin.html 正常 |
+| 内容文件 | ✅ https://xs03.asia/content.json 正常（88 条） |
+| **附件目录 files/** | ❌ **没上传上去 → PDF 打不开、吃瓜群二维码 404** |
+| 证书 | GitHub 默认的 `*.github.io`，未匹配 xs03.asia（浏览器可能提示不安全） |
 
-## 最省事路线：Vercel（拖文件夹，5 分钟，不用备案）
+## 为什么会这样
 
-### 1. 解压
+GitHub Pages 404 是因为**仓库根目录下缺 `files/` 文件夹**。我探测过线上每个路径：
 
-把 `collection-clone.zip` 解压，得到一个 `collection-clone` 文件夹。
+| 路径 | 状态 |
+| --- | --- |
+| / | 200 ✅ |
+| /admin.html | 200 ✅ |
+| /content.json | 200 ✅ |
+| /README.md、/DEPLOY.md、/vercel.json | 200 ✅ |
+| **/files/group-qr.jpg** | **404 ❌** |
+| **/files/*.pdf** | **404 ❌** |
 
-### 2. 传到 Vercel
+也就是说：你上传了顶层文件，但 `files` 文件夹没跟着上去（网页端拖拽上传时，很容易只拖了文件没拖文件夹）。
 
-1. 打开 https://vercel.com 注册/登录（免费账号即可）
-2. 首页点 **Add New → Project**，然后选 **Deploy via Dashboard**（拖拽上传）
-3. 把解压出来的 **整个文件夹** 拖进上传框
-4. Framework Preset 选 **Other**，Deploy
+## 立刻可用的办法（推荐先做这个）
 
-> 注意：要拖**文件夹**（里面直接是 index.html），不要拖文件夹本身，否则会多一层目录。
+我把附件改成从 CDN 绝对地址读取，**只要换 1 个文件就能全部恢复**：
 
-### 3. 绑定域名
+**`upload-to-github.zip`** 里有 3 个文件 → 打开 GitHub 仓库 → **Add file → Upload files** → 把这 3 个文件拖进去 → 覆盖上传 → Commit changes
 
-1. 进项目 → **Settings → Domains**
-2. 输入 `xs03.asia` → Add
-3. Vercel 会显示要配的 DNS 记录，**把它显示的值抄下来**（下面表格里的 A 记录一般就是它）
+- `content.json` —— 附件地址已改成 CDN 绝对地址（**这个是关键**）
+- `index.html` —— 加了附件缺失的友好提示（文件没了会提示，不会白屏）
+- `admin.html` —— 同上
 
-### 4. 在阿里云配解析
+传完立刻生效，PDF 和吃瓜群二维码就都能用了。
 
-阿里云控制台 → 域名 → xs03.asia → **解析设置** → 添加记录：
+## 长期方案：把 files/ 也传上去（推荐）
 
-| 记录类型 | 主机记录 | 记录值 | TTL |
-| --- | --- | --- | --- |
-| A | @ | `76.76.21.21`（以 Vercel 后台显示的为准） | 10 分钟 |
-| CNAME | www | Vercel 后台给你的 `xxx.vercel-dns-xxx.com` | 10 分钟 |
+传上去之后，内容文件就能用相对路径，不依赖任何外部地址：
 
-### 5. 等证书
+1. 把 `collection-clone.zip` 解压
+2. 打开仓库 → **Add file → Upload files**
+3. **把整个 `files` 文件夹拖进上传框**（一定要拖文件夹本身，别只拖里面的文件）
+4. 等 7.6MB 传完 → Commit changes
+5. 传完告诉我一声，我把 `content.json` 里的地址改回相对路径 `files/xxx.pdf`，彻底摆脱外部依赖
 
-解析生效后 HTTPS 证书一般几分钟到半小时自动签发。验证：
+## 如果 GitHub 网页端传不动大文件
+
+用命令行推（仓库里已有文件的话）：
 
 ```bash
-dig xs03.asia          # 看解析是否生效
-curl -I https://xs03.asia
+# 解压后进入目录
+cd collection-clone
+git init
+git add files/
+git commit -m "add attachments"
+git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git push -u origin main
 ```
 
-## 备选路线
+## 证书问题
 
-### GitHub Pages
+GitHub Pages 给自定义域名签发证书需要一点时间（有时几分钟到一天）。如果浏览器提示"不安全"，说明证书还没签好，等一会儿刷新即可；急的话可以先加 `www` 走 `*.github.io` 的默认证书。
 
-1. 新建仓库 → Settings → Pages → Source 选 main 分支 / root
-2. 把文件夹里的所有文件上传到仓库根目录（`CNAME` 文件已写好域名，会自动生效）
-3. 阿里云解析设置加：
+## 上线后怎么改内容
 
-| 记录类型 | 主机记录 | 记录值 |
-| --- | --- | --- |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | `<你的用户名>.github.io` |
+**A. 后台改（推荐）**：https://xs03.asia/admin.html → 加内容 → 右上角「导出 content.json」→ 把导出的文件上传覆盖到仓库 → 刷新页面
 
-### 阿里云 OSS / 腾讯云 COS（国内速度最快）
+**B. 直接改**：在仓库里编辑 `content.json`
 
-需要 **ICP 备案**，1–4 周；你的域名已完成实名认证（身份证），个人备案可行，但**这类内容能不能过个人备案要自己先确认**。备案通过后把文件传到 OSS/COS 开静态网站托管，再配解析即可。
+**C. 交给我**：内容发我，我改好帮你部署
 
-## 部署包里各文件干什么
+## 目录里各文件干什么
 
 | 文件 | 用途 |
 | --- | --- |
@@ -79,24 +82,10 @@ curl -I https://xs03.asia
 | `admin.html` | 内容管理后台 |
 | `content.json` | 内容数据（88 条） |
 | `files/` | 附件：3 个 PDF + 1 个 DOCX + 群二维码 |
-| `vercel.json` | Vercel 配置：content.json 不缓存（改内容刷新即生效）、附件缓存 1 天 |
-| `CNAME` | GitHub Pages 绑定域名用，内容是 xs03.asia |
-| `.nojekyll` | GitHub Pages 忽略 Jekyll 处理 |
+| `vercel.json` | Vercel 配置：content.json 不缓存、附件缓存 1 天 |
+| `CNAME` | GitHub Pages 绑定域名用（内容 xs03.asia） |
+| `.nojekyll` | GitHub Pages 跳过 Jekyll 处理 |
 | `DEPLOY.md` | 本文件 |
 | `README.md` | 配置与接口说明 |
 
-⚠️ `index.html`、`content.json`、`files/` **必须同目录**，否则附件和二维码会 404。
-
-## 上线后怎么改内容
-
-**A. 后台改（推荐）**：打开 `https://xs03.asia/admin.html` → 加内容 → 右上角「导出 content.json」→ 把导出的文件上传覆盖到托管平台 → 刷新页面。
-
-**B. 直接改**：在托管平台编辑 `content.json`。
-
-**C. 交给我**：内容发我，我改好帮你部署。
-
-## 备注
-
-- 现在这个 MCode 托管（`*.space.mcode.cn`）**不支持绑定自定义域名**——实测过用 `Host: xs03.asia` 请求它返回 503，只认自己的子域名。所以要用 xs03.asia，必须用上面这些支持自定义域名的托管。
-- `vercel.json` 里给 content.json 设了不缓存，替换文件后刷新就能看到新内容，不用等缓存过期。
-- 域名续费记得提前做，到期前 30 天提醒。
+⚠️ `index.html`、`content.json`、`files/` **必须同目录**。

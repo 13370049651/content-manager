@@ -3,7 +3,7 @@
  "collection_intro": "为你随机推荐视频与文章，更多内容可按分类查看",
  "site_address": "xs03.asia",
  "list_layout": "double",
- "group_url": "https://img.meituan.net/imgupload/2772c0c4a086dc41e9a98ad9101b480c91534.jpg",
+ "group_url": "https://gaku3glg6jog1.space.mcode.cn/files/group-qr.jpg",
  "player_entry_url": "https://www.gufei8.com/uploads/user/2026100821430592e592994.html",
  "notice": {
   "enabled": true,
@@ -14,12 +14,14 @@
   {
    "id": 10,
    "image_url": "https://img.meituan.net/imgupload/df98af20c5759ea7a9620413c78c98a578603.jpg",
-   "target_url": "https://ax8.lanzouc.com/b0wa46e6d"
+   "target_url": "https://wwbgi.lanzouq.com/b0188tnysd",
+   "target_url_replaced_from": "https://ax8.lanzouc.com/b0wa46e6d"
   },
   {
    "id": 11,
    "image_url": "https://img.meituan.net/imgupload/1ac149e15f76f4fc75d5a963059970e91326381.jpg",
-   "target_url": "https://pan.xunlei.com/s/VP48bWIjD1FoizPfcoF9kcMMA1?pwd=4x46"
+   "target_url": "https://pan.xunlei.com/s/VP87rEc2VxoPJin9OzoZ-sNPA1?pwd=hjhr",
+   "target_url_replaced_from": "https://pan.xunlei.com/s/VP48bWIjD1FoizPfcoF9kcMMA1?pwd=4x46"
   }
  ],
  "items": [
@@ -1387,27 +1389,30 @@
      "name": "一颗麦穗 (1).pdf",
      "type": "PDF",
      "meta": "PDF 文档 · 1.3 MB · 点击打开",
-     "url": "files/doc_68_5ceb4a7d5b1c869655b6e2f8.pdf",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_5ceb4a7d5b1c869655b6e2f8.pdf",
      "source": "https://sy.xcy6.cn/uploads/article_documents/doc_68_5ceb4a7d5b1c869655b6e2f8.pdf",
-     "size": 1411949
+     "size": 1411949,
+     "url_local": "files/doc_68_5ceb4a7d5b1c869655b6e2f8.pdf"
     },
     {
      "kind": "file",
      "name": "暑假篇.pdf",
      "type": "PDF",
      "meta": "PDF 文档 · 1.1 MB · 点击打开",
-     "url": "files/doc_68_a124f372afac8184c5600a31.pdf",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_a124f372afac8184c5600a31.pdf",
      "source": "https://sy.xcy6.cn/uploads/article_documents/doc_68_a124f372afac8184c5600a31.pdf",
-     "size": 1112418
+     "size": 1112418,
+     "url_local": "files/doc_68_a124f372afac8184c5600a31.pdf"
     },
     {
      "kind": "file",
      "name": "我的自称就叫杨沫吧，也跟我真名大差不差，.docx",
      "type": "DOCX",
      "meta": "Word 文档 · 44 KB · 点击打开",
-     "url": "files/doc_68_72790080f010bbef06746f27.docx",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_72790080f010bbef06746f27.docx",
      "source": "https://sy.xcy6.cn/uploads/article_documents/doc_68_72790080f010bbef06746f27.docx",
-     "size": 45347
+     "size": 45347,
+     "url_local": "files/doc_68_72790080f010bbef06746f27.docx"
     }
    ],
    "videos": [],
@@ -1415,19 +1420,19 @@
     {
      "name": "一颗麦穗 (1).pdf",
      "type": "PDF",
-     "url": "files/doc_68_5ceb4a7d5b1c869655b6e2f8.pdf",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_5ceb4a7d5b1c869655b6e2f8.pdf",
      "meta": "PDF 文档 · 1.3 MB · 点击打开"
     },
     {
      "name": "暑假篇.pdf",
      "type": "PDF",
-     "url": "files/doc_68_a124f372afac8184c5600a31.pdf",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_a124f372afac8184c5600a31.pdf",
      "meta": "PDF 文档 · 1.1 MB · 点击打开"
     },
     {
      "name": "我的自称就叫杨沫吧，也跟我真名大差不差，.docx",
      "type": "DOCX",
-     "url": "files/doc_68_72790080f010bbef06746f27.docx",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_72790080f010bbef06746f27.docx",
      "meta": "Word 文档 · 44 KB · 点击打开"
     }
    ],
@@ -1612,7 +1617,7 @@
    "body": "",
    "images": [
     "https://img.meituan.net/imgupload/34918950611f3df0db85ce81e1f05c79117920.png",
-    "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+    "files/group-qr.jpg"
    ],
    "video_url": "https://1251413404.vod2.myqcloud.com/vodhk1251413404/5001834828192851652/DK7LSQHvDswA.mp4",
    "published_at": "2026-11-15 23:15:55",
@@ -1631,7 +1636,8 @@
     },
     {
      "kind": "image",
-     "src": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+     "src": "files/group-qr.jpg",
+     "replaced_from": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
     }
    ],
    "videos": [
@@ -1650,7 +1656,7 @@
    "body": "",
    "images": [
     "https://img.meituan.net/imgupload/09f7c126e0726435b720e78d28ed424264782.png",
-    "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+    "files/group-qr.jpg"
    ],
    "video_url": "https://1251413404.vod2.myqcloud.com/vodsh1251413404/5001834828435162269/4z1hVDWVN08A.mp4",
    "published_at": "2026-11-15 23:10:08",
@@ -1687,7 +1693,8 @@
     },
     {
      "kind": "image",
-     "src": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+     "src": "files/group-qr.jpg",
+     "replaced_from": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
     }
    ],
    "videos": [
@@ -1742,7 +1749,7 @@
    "body": "",
    "images": [
     "https://img.meituan.net/imgupload/c0b26e5de61b081c4cbb0c7265d56e27117292.png",
-    "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+    "files/group-qr.jpg"
    ],
    "video_url": "https://1251413404.vod2.myqcloud.com/vodsh1251413404/5001834828435444041/eEf36sY0c6gA.mp4",
    "published_at": "2026-11-15 23:01:02",
@@ -1761,7 +1768,8 @@
     },
     {
      "kind": "image",
-     "src": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+     "src": "files/group-qr.jpg",
+     "replaced_from": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
     }
    ],
    "videos": [
@@ -1776,10 +1784,10 @@
    "type": "article",
    "title": "隔壁酒店房间做爱",
    "summary": "隔壁酒店房间做爱女的问是不是射里面了，说不是安全期等一下怀孕了怎么办。在门口多听湿了&nbsp;",
-   "cover": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg",
+   "cover": "files/group-qr.jpg",
    "body": "隔壁酒店房间做爱女的问是不是射里面了，说不是安全期等一下怀孕了怎么办。在门口多听湿了&nbsp;",
    "images": [
-    "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg",
+    "files/group-qr.jpg",
     "https://img.meituan.net/imgupload/66f4b7d7a38c9d01a547e776933a35ed42835.png"
    ],
    "video_url": "https://1251413404.vod2.myqcloud.com/vodhk1251413404/5001834828248591542/sc0mkOJUOmoA.mp4",
@@ -1789,7 +1797,8 @@
    "blocks": [
     {
      "kind": "image",
-     "src": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+     "src": "files/group-qr.jpg",
+     "replaced_from": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
     },
     {
      "kind": "text",
@@ -1822,7 +1831,7 @@
    "body": "",
    "images": [
     "https://img.meituan.net/imgupload/54cce0ed60408a7f5dccb9497a52527587668.png",
-    "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+    "files/group-qr.jpg"
    ],
    "video_url": "https://1251413404.vod2.myqcloud.com/vodhk1251413404/5001834828121160543/cHISQF6DKesA.mp4",
    "published_at": "2026-11-15 22:55:13",
@@ -1841,7 +1850,8 @@
     },
     {
      "kind": "image",
-     "src": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+     "src": "files/group-qr.jpg",
+     "replaced_from": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
     }
    ],
    "videos": [
@@ -1860,7 +1870,7 @@
    "body": "",
    "images": [
     "https://img.meituan.net/imgupload/20e5b6b2504215346e4e3e83b16eac99175125.png",
-    "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+    "files/group-qr.jpg"
    ],
    "video_url": "https://1251413404.vod2.myqcloud.com/vodsh1251413404/5001834828507223039/Wo0zdYKA9LwA.mp4",
    "published_at": "2026-11-15 22:50:28",
@@ -1879,7 +1889,8 @@
     },
     {
      "kind": "image",
-     "src": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
+     "src": "files/group-qr.jpg",
+     "replaced_from": "https://img.meituan.net/imgupload/42b4d6152a18ff949fbccf493f5f45d1102223.jpg"
     }
    ],
    "videos": [
@@ -3559,8 +3570,9 @@
     {
      "kind": "link",
      "title": "点我查看 解压密码：777",
-     "url": "https://pan.xunlei.com/s/VP4JMkNKlZDhqzr7x4dnblQ_A1?pwd=da6h",
-     "host": "pan.xunlei.com"
+     "url": "https://pan.xunlei.com/s/VP859ttZ5zIPYyQeQmbD-EX3A1?pwd=chb8",
+     "host": "pan.xunlei.com",
+     "replaced_from": "https://pan.xunlei.com/s/VP4JMkNKlZDhqzr7x4dnblQ_A1?pwd=da6h"
     },
     {
      "kind": "text",
@@ -3576,7 +3588,7 @@
    "links": [
     {
      "title": "点我查看 解压密码：777",
-     "url": "https://pan.xunlei.com/s/VP4JMkNKlZDhqzr7x4dnblQ_A1?pwd=da6h",
+     "url": "https://pan.xunlei.com/s/VP859ttZ5zIPYyQeQmbD-EX3A1?pwd=chb8",
      "host": "pan.xunlei.com"
     }
    ],
@@ -3686,8 +3698,9 @@
     {
      "kind": "link",
      "title": "点我去观看 解压密码：666",
-     "url": "https://pan.xunlei.com/s/VP48epbprf7MvvVY4TeqqbRrA1?pwd=wj3m#",
-     "host": "pan.xunlei.com"
+     "url": "https://pan.xunlei.com/s/VP85A4itM4qz3bHzrscp_6L_A1?pwd=hquc",
+     "host": "pan.xunlei.com",
+     "replaced_from": "https://pan.xunlei.com/s/VP48epbprf7MvvVY4TeqqbRrA1?pwd=wj3m#"
     },
     {
      "kind": "text",
@@ -3699,7 +3712,7 @@
    "links": [
     {
      "title": "点我去观看 解压密码：666",
-     "url": "https://pan.xunlei.com/s/VP48epbprf7MvvVY4TeqqbRrA1?pwd=wj3m#",
+     "url": "https://pan.xunlei.com/s/VP85A4itM4qz3bHzrscp_6L_A1?pwd=hquc",
      "host": "pan.xunlei.com"
     }
    ],
@@ -4120,9 +4133,10 @@
      "name": "xx科技大学薛某芝出轨约P!!!.pdf",
      "type": "PDF",
      "meta": "PDF 文档 · 5.1 MB · 点击打开",
-     "url": "files/doc_68_dc5ec3df2dc12a9df05c4cef.pdf",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_dc5ec3df2dc12a9df05c4cef.pdf",
      "source": "https://sy.xcy6.cn/uploads/article_documents/doc_68_dc5ec3df2dc12a9df05c4cef.pdf",
-     "size": 5360908
+     "size": 5360908,
+     "url_local": "files/doc_68_dc5ec3df2dc12a9df05c4cef.pdf"
     }
    ],
    "videos": [],
@@ -4130,7 +4144,7 @@
     {
      "name": "xx科技大学薛某芝出轨约P!!!.pdf",
      "type": "PDF",
-     "url": "files/doc_68_dc5ec3df2dc12a9df05c4cef.pdf",
+     "url": "https://gaku3glg6jog1.space.mcode.cn/files/doc_68_dc5ec3df2dc12a9df05c4cef.pdf",
      "meta": "PDF 文档 · 5.1 MB · 点击打开"
     }
    ],
@@ -4296,71 +4310,6 @@
    "summary_raw": ""
   },
   {
-   "id": 306,
-   "type": "article",
-   "title": "抖音热🍉",
-   "summary": "太牛逼了 在船上doi！叫那么大声生怕别人听不见！！！ ✅易和谐，速度保存‼️ 解压🐎：777 链接： ⭕️被拦截就复制",
-   "cover": "https://img.meituan.net/imgupload/17add3c315f913ec285a71d23ff545eb237201.jpg",
-   "body": "太牛逼了 在船上doi！叫那么大声生怕别人听不见！！！ ✅易和谐，速度保存‼️ 解压🐎：777 链接：\n\n⭕️被拦截就复制链接到“迅雷”即可正常打开✅",
-   "images": [
-    "https://img.meituan.net/imgupload/17add3c315f913ec285a71d23ff545eb237201.jpg",
-    "https://img.meituan.net/imgupload/85ff36ab3e6d923363fb7c08fac478ba236751.jpg",
-    "https://img.meituan.net/imgupload/fda65948b61b280872108f0f0bb3cc4769063.jpg",
-    "https://img.meituan.net/imgupload/a7e4c06f682b88986665503d84de0790289524.jpg",
-    "https://img.meituan.net/imgupload/76cbf338248a4a643c80218a2d56dcdd59392.jpg"
-   ],
-   "video_url": "",
-   "published_at": "2026-10-15 17:19:39",
-   "updated_at": "2026-12-05 17:12:30",
-   "views": 0,
-   "blocks": [
-    {
-     "kind": "image",
-     "src": "https://img.meituan.net/imgupload/17add3c315f913ec285a71d23ff545eb237201.jpg"
-    },
-    {
-     "kind": "image",
-     "src": "https://img.meituan.net/imgupload/85ff36ab3e6d923363fb7c08fac478ba236751.jpg"
-    },
-    {
-     "kind": "image",
-     "src": "https://img.meituan.net/imgupload/fda65948b61b280872108f0f0bb3cc4769063.jpg"
-    },
-    {
-     "kind": "image",
-     "src": "https://img.meituan.net/imgupload/a7e4c06f682b88986665503d84de0790289524.jpg"
-    },
-    {
-     "kind": "text",
-     "text": "太牛逼了 在船上doi！叫那么大声生怕别人听不见！！！ ✅易和谐，速度保存‼️ 解压🐎：777 链接："
-    },
-    {
-     "kind": "link",
-     "title": "点我查看",
-     "url": "https://pan.xunlei.com/s/VP3uXeTXF0h44rjbhwi_Iv2RA1?pwd=m4wi",
-     "host": "pan.xunlei.com"
-    },
-    {
-     "kind": "text",
-     "text": "⭕️被拦截就复制链接到“迅雷”即可正常打开✅"
-    },
-    {
-     "kind": "image",
-     "src": "https://img.meituan.net/imgupload/76cbf338248a4a643c80218a2d56dcdd59392.jpg"
-    }
-   ],
-   "videos": [],
-   "files": [],
-   "links": [
-    {
-     "title": "点我查看",
-     "url": "https://pan.xunlei.com/s/VP3uXeTXF0h44rjbhwi_Iv2RA1?pwd=m4wi",
-     "host": "pan.xunlei.com"
-    }
-   ],
-   "summary_raw": "太牛逼了 在船上doi！叫那么大声生怕别人听不见！！！ ✅易和谐，速度保存‼️ 解压🐎：777 链接： 点我查看 pan.xunlei.com 立即查看 ⭕️被拦截就复制链接到“迅雷”即可正常打开✅"
-  },
-  {
    "id": 304,
    "type": "article",
    "title": "男孩子在外要保护好自己",
@@ -4406,5 +4355,6 @@
    "summary_raw": "删除视频 删除视频"
   }
  ],
- "has_videos": true
+ "has_videos": true,
+ "group_url_replaced_from": "https://img.meituan.net/imgupload/2772c0c4a086dc41e9a98ad9101b480c91534.jpg"
 }
