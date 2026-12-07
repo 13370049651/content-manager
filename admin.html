@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>内容管理后台 · 视频文章合集</title>
+<style>
+:root{--primary:#6657e8;--primary2:#8b6cf6;--ink:#182033;--muted:#7a8294;--line:#e8e9f3;--bg:#f4f5fb;--card:#fff;--danger:#e5484d;--ok:#12a66a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{display:flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-size:19px;font-weight:800}
+.brand b{display:block;font-size:15px;line-height:1.3}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;min-height:38px;align-items:center;justify-content:center;gap:6px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(45,48,91,.09)}
+.btn.primary{border-color:transparent;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 8px 20px rgba(102,87,232,.22)}
+.btn.ghost{background:#f6f4ff;color:var(--primary);border-color:#e2ddff}
+.btn.danger{color:var(--danger);border-color:#f3d4d8;background:#fff7f8}
+.btn.tiny{min-height:30px;padding:4px 10px;font-size:12px;border-radius:8px}
+.wrap{width:min(980px,100%);margin:0 auto;padding:22px 18px 70px}
+.card{margin-bottom:18px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 10px 28px rgba(37,44,76,.04)}
+.card h2{margin:0 0 4px;font-size:17px}
+.card .sub{margin:0 0 16px;color:var(--muted);font-size:13px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;margin-bottom:14px;color:#4a5364;font-size:13px;font-weight:600}
+label input,label textarea,label select{display:block;width:100%;margin-top:7px;padding:10px 12px;border:1px solid #dfe1ea;border-radius:10px;background:#fff;font-size:14px;font-weight:400;outline:none}
+label input:focus,label textarea:focus,label select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(102,87,232,.12)}
+label textarea{resize:vertical;line-height:1.7}
+.hint{margin-top:6px;color:var(--muted);font-size:12px;font-weight:400;line-height:1.6}
+.list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.row-item{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:13px;background:#fcfcfe}
+.thumb{display:flex;width:56px;height:56px;flex:0 0 auto;align-items:center;justify-content:center;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#e7e4ff,#f4f1ff);font-size:22px;color:#7566e9}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.row-main{flex:1;min-width:0}
+.row-main b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-meta{margin-top:3px;color:var(--muted);font-size:12px}
+.pill{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.video{background:#fee7e7;color:#c23b3b}
+.pill.article{background:#e7efff;color:#3a6ea8}
+.row-actions{display:flex;gap:6px;flex:0 0 auto}
+.empty{padding:34px;text-align:center;color:var(--muted);border:1px dashed #dcddeb;border-radius:13px;font-size:14px}
+.ad-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-bottom:10px;align-items:end}
+.ad-row label{margin-bottom:0}
+.up-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.up-item{position:relative;width:74px;height:74px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#f4f5fb}
+.up-item img{width:100%;height:100%;object-fit:cover}
+.up-del{position:absolute;top:3px;right:3px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:12px;line-height:1;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(25,29,49,.55);backdrop-filter:blur(5px)}
+.modal.show{display:flex}
+.editor-card{width:min(720px,100%);max-height:92vh;overflow:auto;padding:22px;border-radius:20px;background:#fff;box-shadow:0 30px 80px rgba(19,23,44,.35)}
+.editor-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.editor-head h3{margin:0;font-size:18px}
+.editor-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.modal-close{width:34px;height:34px;border:0;border-radius:50%;background:#f0f1f7;color:#606778;font-size:20px;line-height:1;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;z-index:200;padding:11px 20px;border-radius:999px;background:#20283b;color:#fff;font-size:13px;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .2s ease,transform .2s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.notice-box{margin-bottom:18px;padding:16px 18px;border:1px solid #e2ddff;border-radius:14px;background:linear-gradient(135deg,#f7f5ff,#fff);font-size:13px;line-height:1.9;color:#4a5364}
+.notice-box b{color:var(--ink)}
+.ol{margin:8px 0 0;padding-left:20px}
+.ol li{margin:4px 0}
+code{padding:2px 6px;border-radius:5px;background:#f0f1f7;font-size:12px}
+@media(max-width:640px){
+  .topbar{padding:12px 14px}
+  .wrap{padding:16px 12px 60px}
+  .card{padding:16px}
+  .row{grid-template-columns:1fr}
+  .ad-row{grid-template-columns:1fr}
+  .actions{width:100%}
+  .actions .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">合</span>
+    <div><b>内容管理后台</b><small>视频文章合集 · 静态内容源</small></div>
+  </div>
+  <div class="actions">
+    <a class="btn ghost" id="previewLink" target="_blank" rel="noopener" href="index.html?preview=1">预览效果</a>
+    <button class="btn" id="importBtn" type="button">导入 JSON</button>
+    <button class="btn primary" id="exportBtn" type="button">导出 content.json</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice-box">
+    <b>三步发布自己的内容</b>
+    <ol class="ol">
+      <li>在下面「内容条目」里新增内容，填标题、摘要、封面（可选本地图片）、正文（视频填直链）。</li>
+      <li>点右上角「导出 content.json」，把文件存下来。</li>
+      <li>把 <code>content.json</code> 传到和 <code>index.html</code> 同一个目录（你的服务器 / 对象存储 / 静态托管均可），刷新页面即可生效。</li>
+    </ol>
+    <div style="margin-top:8px">图片可以直接上传，会自动压缩成 JPEG 内嵌进 JSON；如果图片很多，建议改填图片直链（URL），文件会小很多。</div>
+  </div>
+
+  <section class="card">
+    <h2>站点设置</h2>
+    <p class="sub">这些内容会写进导出的 content.json，作为页面顶部信息。</p>
+    <div class="row">
+      <label>合集名称
+        <input id="setName" placeholder="例：我的内容合集">
+      </label>
+      <label>官网地址（收藏弹窗里自动复制这个；留空则复制当前页面地址）
+        <input id="setDomain" placeholder="例：example.com，留空则复制本页地址">
+      </label>
+    </div>
+    <label>副标题 / 简介
+      <input id="setIntro" placeholder="例：为你随机推荐视频与文章">
+    </label>
+    <label>公告弹窗内容
+      <textarea id="setNotice" rows="3" placeholder="浏览器收藏：example.com&#10;觉得不错请分享给你身边的人"></textarea>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>广告位</h2>
+    <p class="sub">显示在搜索框下方，填图片直链和点击后的跳转地址；不需要就留空。</p>
+    <div id="adList"></div>
+    <button class="btn ghost" id="addAd" type="button">+ 添加广告位</button>
+  </section>
+
+  <section class="card">
+    <h2>内容条目 <span id="itemCount" class="pill article" style="margin-left:6px">0</span></h2>
+    <p class="sub">点「编辑」可以改内容，「↑↓」调整顺序，「删除」移除条目。</p>
+    <div class="list" id="itemList"></div>
+    <button class="btn primary" id="addItem" type="button">+ 新增内容</button>
+  </section>
+</main>
+
+<div class="modal" id="editor">
+  <div class="editor-card">
+    <div class="editor-head">
+      <h3 id="editorTitle">新增内容</h3>
+      <button class="modal-close" id="editorClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="row">
+      <label>标题
+        <input id="fTitle" placeholder="例：这个周末发生了什么">
+      </label>
+      <label>类型
+        <select id="fType">
+          <option value="article">文章</option>
+          <option value="video">视频</option>
+        </select>
+      </label>
+    </div>
+    <label>摘要（列表里显示的一行文字）
+      <input id="fSummary" placeholder="例：一条简短介绍">
+    </label>
+    <label>封面
+      <input id="fCover" placeholder="图片直链 https://... 或用下面按钮上传">
+      <div class="hint">上传本地图片会自动压缩并内嵌进 JSON（适合几十张以内的量）。</div>
+      <div class="up-list" id="coverList"></div>
+      <div style="margin-top:8px"><input type="file" id="coverInput" accept="image/*" style="display:none"><button class="btn tiny" id="coverPick" type="button">上传封面图</button></div>
+    </label>
+    <label id="videoField">视频直链（mp4 / m3u8 等浏览器能播的地址）
+      <input id="fVideo" placeholder="https://.../xxx.mp4">
+    </label>
+    <label>附件与外链（每行一条）
+      <textarea id="fFiles" rows="3" placeholder="PDF|一颗麦穗 (1).pdf|files/doc_68_xxx.pdf&#10;LINK|点我查看 解压密码：777|https://pan.xunlei.com/s/xxx"></textarea>
+      <div class="hint">PDF 开头表示附件（第三列填本地文件路径或直链），LINK 开头表示外链卡片。内容没动时会保留原来的排列顺序。</div>
+    </label>
+    <label>视频列表（一行一个直链，可多个）
+      <textarea id="fVideos" rows="3" placeholder="https://.../a.mp4&#10;https://.../b.mp4"></textarea>
+      <div class="hint">抓取原站内容时会自动带上这里；手动改动正文/图片/视频后，页面会按「正文 → 图片 → 视频」的顺序重新排版。</div>
+    </label>
+    <label>正文（段落之间空一行；视频条目可留空）
+      <textarea id="fBody" rows="7" placeholder="第一段&#10;&#10;第二段"></textarea>
+    </label>
+    <label>配图（可多张，正文下方展示）
+      <div class="hint">选择本地图片上传，或直接填写图片直链。</div>
+      <input id="fImages" placeholder="图片直链，多张用英文逗号分隔">
+      <div class="up-list" id="imageList"></div>
+      <div style="margin-top:8px"><input type="file" id="imageInput" accept="image/*" multiple style="display:none"><button class="btn tiny" id="imagePick" type="button">上传配图</button></div>
+    </label>
+    <div class="editor-foot">
+      <button class="btn" id="editorCancel" type="button">取消</button>
+      <button class="btn primary" id="editorSave" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importInput" accept="application/json,.json" style="display:none">
+
+<div class="toast" id="toast"></div>
+
+<script>
+var DRAFT_KEY = 'collection_content_draft';
+var DATA = {
+  collection_page_name: '我的内容合集',
+  collection_intro: '为你随机推荐视频与文章，更多内容可按分类查看',
+  site_address: '',
+  notice: { enabled:true, title:'浏览器一定要收藏', content:'觉得不错请分享给你身边的人' },
+  ads: [],
+  items: []
+};
+var editingIndex = -1;
+var origSnapshot = null;
+var $ = function(id){ return document.getElementById(id); };
+
+function toast(msg){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function nowStamp(){
+  var d = new Date();
+  function p(n){ return n < 10 ? '0'+n : ''+n; }
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function defaultCover(){
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7b6cf6"/><stop offset="100%" stop-color="#b39dff"/></linearGradient></defs><rect width="640" height="480" fill="url(#g)"/><circle cx="520" cy="80" r="130" fill="rgba(255,255,255,.18)"/><text x="320" y="285" font-size="140" text-anchor="middle" fill="rgba(255,255,255,.95)" font-family="sans-serif">🎬</text></svg>');
+}
+
+/* ---------------- 存取 ---------------- */
+function save(){
+  DATA.collection_page_name = $('setName').value.trim() || '视频文章合集';
+  DATA.collection_intro = $('setIntro').value.trim();
+  DATA.site_address = $('setDomain').value.trim();
+  DATA.notice.content = DATA.site_address
+    ? '浏览器收藏：' + DATA.site_address + '\n觉得不错请分享给你身边的人'
+    : '觉得不错请分享给你身边的人';
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(DATA));
+  }catch(e){
+    toast('内容太大，浏览器存不下：请改用图片直链或直接导出文件');
+  }
+  render();
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(DRAFT_KEY);
+    if(raw) DATA = JSON.parse(raw);
+  }catch(e){}
+  $('setName').value = DATA.collection_page_name || '';
+  $('setIntro').value = DATA.collection_intro || '';
+  $('setDomain').value = DATA.site_address || '';
+  $('setNotice').value = (DATA.notice && DATA.notice.content) || '';
+  render();
+}
+function render(){
+  var list = $('itemList');
+  $('itemCount').textContent = DATA.items.length;
+  if(!DATA.items.length){
+    list.innerHTML = '<div class="empty">还没有内容，点下面的「+ 新增内容」开始添加。</div>';
+  } else {
+    var html = '';
+    for(var i=0;i<DATA.items.length;i++){
+      var it = DATA.items[i];
+      var cover = it.cover
+        ? '<img src="'+esc(it.cover)+'" alt="" onerror="this.remove()">'
+        : (it.type === 'video' ? '▶' : '文');
+      html += '<div class="row-item">'
+        + '<div class="thumb">'+cover+'</div>'
+        + '<div class="row-main">'
+          + '<b>'+esc(it.title||'未命名')+'</b>'
+          + '<div class="row-meta"><span class="pill '+esc(it.type)+'">'+(it.type==='video'?'视频':'文章')+'</span> '
+          + esc(String(it.updated_at||'').slice(0,10))+' · '+esc((it.summary||'').slice(0,20))
+          + ((it.images&&it.images.length)?' · '+it.images.length+'图':'')
+          + ((it.videos&&it.videos.length)?' · '+it.videos.length+'视频':'')
+          + ((it.files&&it.files.length)?' · '+it.files.length+'附件':'')+'</div>'
+        + '</div>'
+        + '<div class="row-actions">'
+          + '<button class="btn tiny" data-act="up" data-i="'+i+'" type="button">↑</button>'
+          + '<button class="btn tiny" data-act="down" data-i="'+i+'" type="button">↓</button>'
+          + '<button class="btn tiny" data-act="edit" data-i="'+i+'" type="button">编辑</button>'
+          + '<button class="btn tiny danger" data-act="del" data-i="'+i+'" type="button">删除</button>'
+        + '</div></div>';
+    }
+    list.innerHTML = html;
+  }
+  // 广告位
+  var adHtml = '';
+  for(var j=0;j<DATA.ads.length;j++){
+    adHtml += '<div class="ad-row">'
+      + '<label>图片直链<input data-ad="image" data-j="'+j+'" value="'+esc(DATA.ads[j].image_url||'')+'" placeholder="https://..."></label>'
+      + '<label>跳转链接<input data-ad="link" data-j="'+j+'" value="'+esc(DATA.ads[j].target_url||'')+'" placeholder="https://..."></label>'
+      + '<button class="btn tiny danger" data-ad="del" data-j="'+j+'" type="button">删除</button>'
+      + '</div>';
+  }
+  $('adList').innerHTML = adHtml;
+}
+
+/* ---------------- 事件 ---------------- */
+$('itemList').addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-act]');
+  if(!btn) return;
+  var i = Number(btn.dataset.i), act = btn.dataset.act;
+  if(act === 'del'){
+    if(!confirm('确定删除这条内容？')) return;
+    DATA.items.splice(i,1); save(); toast('已删除');
+  } else if(act === 'up' && i > 0){
+    var t = DATA.items[i-1]; DATA.items[i-1] = DATA.items[i]; DATA.items[i] = t; save();
+  } else if(act === 'down' && i < DATA.items.length-1){
+    var t2 = DATA.items[i+1]; DATA.items[i+1] = DATA.items[i]; DATA.items[i] = t2; save();
+  } else if(act === 'edit'){
+    openEditor(i);
+  }
+});
+$('adList').addEventListener('input', function(e){
+  var el = e.target;
+  if(!el.dataset.ad) return;
+  var j = Number(el.dataset.j), kind = el.dataset.ad;
+  if(kind === 'image') DATA.ads[j].image_url = el.value.trim();
+  else if(kind === 'link') DATA.ads[j].target_url = el.value.trim();
+  save();
+});
+$('adList').addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-ad="del"]');
+  if(!btn) return;
+  DATA.ads.splice(Number(btn.dataset.j),1); save();
+});
+$('addAd').onclick = function(){ DATA.ads.push({ image_url:'', target_url:'' }); save(); };
+$('addItem').onclick = function(){ openEditor(-1); };
+['setName','setIntro','setDomain','setNotice'].forEach(function(id){
+  $(id).addEventListener('input', save);
+});
+
+/* ---------------- 编辑器 ---------------- */
+function filesText(it){
+  if(!it) return '';
+  var lines = [];
+  (it.files||[]).forEach(function(f){ lines.push((f.type||'FILE') + '|' + (f.name||'') + '|' + (f.url||'')); });
+  (it.links||[]).forEach(function(l){ lines.push('LINK|' + (l.title||'') + '|' + (l.url||'')); });
+  return lines.join('\n');
+}
+function parseFilesText(text){
+  var files = [], links = [];
+  String(text||'').split('\n').forEach(function(line){
+    var seg = line.trim();
+    if(!seg) return;
+    var parts = seg.split('|');
+    if(parts[0].toUpperCase() === 'LINK'){
+      if(parts[2]) links.push({ title: parts[1]||'链接', url: parts[2], host: parts[2].replace(/^https?:\/\/([^\/]+).*$/,'$1') });
+    } else {
+      if(parts[2]) files.push({ kind:'file', name: parts[1]||'附件', type: parts[0]||'FILE', url: parts[2], meta: '' });
+    }
+  });
+  return { files: files, links: links };
+}
+function openEditor(i){
+  editingIndex = i;
+  var it = i >= 0 ? DATA.items[i] : null;
+  $('editorTitle').textContent = it ? '编辑内容' : '新增内容';
+  $('fTitle').value = it ? (it.title||'') : '';
+  $('fType').value = it ? (it.type||'article') : 'article';
+  $('fSummary').value = it ? (it.summary||'') : '';
+  $('fCover').value = it ? (it.cover||'') : '';
+  $('fVideo').value = it ? (it.video_url||'') : '';
+  $('fBody').value = it ? (it.body||'') : '';
+  $('fImages').value = it && it.images ? it.images.join(', ') : '';
+  $('fVideos').value = it && it.videos ? it.videos.join('\n') : '';
+  $('fFiles').value = filesText(it);
+  origSnapshot = it ? { body:it.body||'', images:(it.images||[]).join(', '), videos:(it.videos||[]).join('\n'), files: filesText(it), blocks:it.blocks||null } : null;
+  $('coverList').innerHTML = '';
+  $('imageList').innerHTML = '';
+  syncVideoField();
+  $('editor').classList.add('show');
+}
+function syncVideoField(){
+  $('videoField').style.display = $('fType').value === 'video' ? 'block' : 'none';
+}
+$('fType').addEventListener('change', syncVideoField);
+$('editorClose').onclick = function(){ $('editor').classList.remove('show'); };
+$('editorCancel').onclick = function(){ $('editor').classList.remove('show'); };
+$('editorSave').onclick = function(){
+  var title = $('fTitle').value.trim();
+  if(!title){ toast('请先填标题'); return; }
+  var images = $('fImages').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+  var videos = $('fVideos').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+  var extra = parseFilesText($('fFiles').value);
+  var cover = $('fCover').value.trim();
+  var item = {
+    id: (editingIndex >= 0 && DATA.items[editingIndex].id) ? DATA.items[editingIndex].id : Date.now(),
+    type: $('fType').value,
+    title: title,
+    summary: $('fSummary').value.trim(),
+    cover: cover || defaultCover(),
+    body: $('fBody').value,
+    images: images,
+    video_url: $('fType').value === 'video' ? $('fVideo').value.trim() : '',
+    videos: videos,
+    files: extra.files.map(function(f){ return { name:f.name, type:f.type, url:f.url, meta:f.meta||'' }; }),
+    links: extra.links,
+    published_at: (editingIndex >= 0 && DATA.items[editingIndex].published_at) ? DATA.items[editingIndex].published_at : nowStamp(),
+    updated_at: nowStamp(),
+    views: (editingIndex >= 0 && DATA.items[editingIndex].views) ? DATA.items[editingIndex].views : 0
+  };
+  // 内容没动就保留原有块顺序，动了就按「正文 → 图片 → 视频」重排
+  var unchanged = origSnapshot
+    && origSnapshot.body === ($('fBody').value)
+    && origSnapshot.images === $('fImages').value
+    && origSnapshot.videos === $('fVideos').value
+    && origSnapshot.files === $('fFiles').value;
+  if(unchanged && origSnapshot.blocks){
+    item.blocks = origSnapshot.blocks;
+  } else {
+    var blocks = [];
+    var bodyText = $('fBody').value.trim();
+    if(bodyText){
+      var segs = bodyText.split(/\n{2,}/);
+      for(var bi=0;bi<segs.length;bi++){ var seg = segs[bi].trim(); if(seg) blocks.push({ kind:'text', text:seg }); }
+    }
+    for(var ii=0;ii<images.length;ii++) blocks.push({ kind:'image', src:images[ii] });
+    for(var vi=0;vi<videos.length;vi++) blocks.push({ kind:'video', src:videos[vi] });
+    for(var fi=0;fi<extra.files.length;fi++) blocks.push(extra.files[fi]);
+    for(var li=0;li<extra.links.length;li++) blocks.push(extra.links[li]);
+    item.blocks = blocks;
+  }
+  if(editingIndex >= 0) DATA.items[editingIndex] = item;
+  else DATA.items.unshift(item);
+  save();
+  $('editor').classList.remove('show');
+  toast(editingIndex >= 0 ? '已保存修改' : '已新增内容');
+};
+
+/* ---------------- 图片上传（自动压缩） ---------------- */
+function compress(file, maxW, quality){
+  return new Promise(function(resolve){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height;
+        if(w > maxW){ h = Math.round(h * maxW / w); w = maxW; }
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').fillStyle = '#fff';
+        cv.getContext('2d').fillRect(0,0,w,h);
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = function(){ resolve(fr.result); };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+$('coverPick').onclick = function(){ $('coverInput').click(); };
+$('coverInput').onchange = function(){
+  var f = this.files && this.files[0];
+  if(!f) return;
+  compress(f, 1200, 0.82).then(function(dataUrl){
+    $('fCover').value = dataUrl;
+    $('coverList').innerHTML = '<div class="up-item"><img src="'+dataUrl+'" alt=""></div>';
+    toast('封面已上传并压缩');
+  });
+  this.value = '';
+};
+$('imagePick').onclick = function(){ $('imageInput').click(); };
+$('imageInput').onchange = function(){
+  var files = Array.prototype.slice.call(this.files || []);
+  if(!files.length) return;
+  Promise.all(files.map(function(f){ return compress(f, 1000, 0.8); })).then(function(list){
+    var current = $('fImages').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+    var merged = current.concat(list);
+    $('fImages').value = merged.join(', ');
+    var html = '';
+    for(var i=0;i<merged.length;i++){
+      html += '<div class="up-item"><img src="'+merged[i]+'" alt=""><button class="up-del" data-img-del="'+i+'" type="button">×</button></div>';
+    }
+    $('imageList').innerHTML = html;
+    toast('已添加 '+list.length+' 张配图');
+  });
+  this.value = '';
+};
+$('imageList').addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-img-del]');
+  if(!btn) return;
+  var idx = Number(btn.dataset.imgDel);
+  var arr = $('fImages').value.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+  arr.splice(idx,1);
+  $('fImages').value = arr.join(', ');
+  var html = '';
+  for(var i=0;i<arr.length;i++) html += '<div class="up-item"><img src="'+arr[i]+'" alt=""><button class="up-del" data-img-del="'+i+'" type="button">×</button></div>';
+  $('imageList').innerHTML = html;
+});
+
+/* ---------------- 导入 / 导出 ---------------- */
+function exportPayload(){
+  var payload = {
+    collection_page_name: DATA.collection_page_name || '视频文章合集',
+    collection_intro: DATA.collection_intro || '',
+    site_address: DATA.site_address || '',
+    list_layout: 'double',
+    notice: DATA.notice,
+    ads: DATA.ads,
+    items: DATA.items
+  };
+  return payload;
+}
+$('exportBtn').onclick = function(){
+  save();
+  var text = JSON.stringify(exportPayload(), null, 2);
+  var blob = new Blob([text], { type:'application/json;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'content.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  toast('content.json 已下载（' + Math.round(text.length/1024) + ' KB）');
+};
+$('importBtn').onclick = function(){ $('importInput').click(); };
+$('importInput').onchange = function(){
+  var f = this.files && this.files[0];
+  if(!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    try{
+      var data = JSON.parse(fr.result);
+      DATA = {
+        collection_page_name: data.collection_page_name || '视频文章合集',
+        collection_intro: data.collection_intro || '',
+        site_address: data.site_address || '',
+        notice: data.notice || { enabled:true, title:'公告', content:'' },
+        ads: Array.isArray(data.ads) ? data.ads : [],
+        items: Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : [])
+      };
+      save();
+      toast('导入成功，共 '+DATA.items.length+' 条内容');
+    }catch(err){
+      toast('导入失败：JSON 格式不对');
+    }
+  };
+  fr.readAsText(f);
+  this.value = '';
+};
+
+load();
+</script>
+</body>
+</html>

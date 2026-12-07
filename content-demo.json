@@ -1,0 +1,40 @@
+{
+  "collection_page_name": "我的内容合集",
+  "collection_intro": "为你随机推荐视频与文章，更多内容可按分类查看",
+  "site_address": "example.com",
+  "list_layout": "double",
+  "notice": {
+    "enabled": true,
+    "title": "浏览器一定要收藏",
+    "content": "浏览器收藏：example.com\n觉得不错请分享给你身边的人"
+  },
+  "ads": [],
+  "items": [
+    {
+      "id": 1,
+      "type": "article",
+      "title": "示例：我的第一篇文章",
+      "summary": "这里是摘要，列表里会显示这一行文字",
+      "cover": "",
+      "body": "这是正文第一段。\n\n正文段落之间空一行即可分段，页面会自动渲染成阅读器里的段落。\n\n可以放多段内容、也可以插入图片链接。",
+      "images": [],
+      "video_url": "",
+      "published_at": "2026-12-05 12:00:00",
+      "updated_at": "2026-12-05 12:00:00",
+      "views": 0
+    },
+    {
+      "id": 2,
+      "type": "video",
+      "title": "示例：我的第一个视频",
+      "summary": "视频条目填 mp4 直链，页面会用播放器直接播放",
+      "cover": "",
+      "body": "",
+      "images": [],
+      "video_url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "published_at": "2026-12-05 12:05:00",
+      "updated_at": "2026-12-05 12:05:00",
+      "views": 0
+    }
+  ]
+}
