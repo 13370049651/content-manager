@@ -420,6 +420,7 @@ var CONFIG = {
   ownNotice: true,            // true = 用下面这份公告文案；false = 用接口返回的公告
   contentSource: 'auto',      // 内容源：'auto' 优先本地 content.json→原站接口→演示数据；'json' 只用本地；'api' 只用接口；'demo' 只用内置数据
   contentJson: 'content.json',// 自己的内容文件，放在 index.html 同目录
+  buildStamp: '20261208a',   // 内容版本号：改了 content.json 就把这个数字 +1，浏览器会强制拉新文件
   previewKey: 'collection_content_draft', // 管理后台草稿在 localStorage 的键名
   pageSize: 12,
   blockDesktop: false,
@@ -576,7 +577,10 @@ function staticSlice(list, page){
 }
 /* ---------------- 内容源解析：本地 content.json → 管理后台草稿 → 原站接口 → 演示数据 ---------------- */
 function fetchJsonFile(url){
-  return fetch(url, { cache:'no-store' }).then(function(r){
+  // 加版本号，绕开浏览器/CDN 缓存，保证改了内容立刻生效
+  var sep = url.indexOf('?') >= 0 ? '&' : '?';
+  var full = url + sep + 'v=' + (CONFIG.buildStamp || '1');
+  return fetch(full, { cache:'no-store' }).then(function(r){
     if(!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   });
