@@ -13,15 +13,17 @@
  "ads": [
   {
    "id": 10,
-   "image_url": "https://img.meituan.net/imgupload/df98af20c5759ea7a9620413c78c98a578603.jpg",
+   "image_url": "files/ad-1.jpg",
    "target_url": "https://wwbgi.lanzouq.com/b0188tnysd",
-   "target_url_replaced_from": "https://ax8.lanzouc.com/b0wa46e6d"
+   "target_url_replaced_from": "https://ax8.lanzouc.com/b0wa46e6d",
+   "image_url_replaced_from": "https://img.meituan.net/imgupload/df98af20c5759ea7a9620413c78c98a578603.jpg"
   },
   {
    "id": 11,
-   "image_url": "https://img.meituan.net/imgupload/1ac149e15f76f4fc75d5a963059970e91326381.jpg",
+   "image_url": "files/ad-2.jpg",
    "target_url": "https://pan.xunlei.com/s/VP87rEc2VxoPJin9OzoZ-sNPA1?pwd=hjhr",
-   "target_url_replaced_from": "https://pan.xunlei.com/s/VP48bWIjD1FoizPfcoF9kcMMA1?pwd=4x46"
+   "target_url_replaced_from": "https://pan.xunlei.com/s/VP48bWIjD1FoizPfcoF9kcMMA1?pwd=4x46",
+   "image_url_replaced_from": "https://img.meituan.net/imgupload/1ac149e15f76f4fc75d5a963059970e91326381.jpg"
   }
  ],
  "items": [
