@@ -420,7 +420,7 @@ var CONFIG = {
   ownNotice: true,            // true = 用下面这份公告文案；false = 用接口返回的公告
   contentSource: 'json',      // 内容源：'json' 只读本地 content.json（推荐，不会显示别人的内容）；'api' 只用接口；'demo' 只用内置演示数据
   contentJson: 'content.json',// 自己的内容文件，放在 index.html 同目录
-  buildStamp: '20261209a',   // 内容版本号：改了 content.json 就把这个数字 +1，浏览器会强制拉新文件
+  buildStamp: '20261209b',   // 内容版本号：改了 content.json 就把这个数字 +1，浏览器会强制拉新文件
   previewKey: 'collection_content_draft', // 管理后台草稿在 localStorage 的键名
   pageSize: 12,
   blockDesktop: false,
@@ -1145,13 +1145,33 @@ document.addEventListener('touchcancel', function(){ pullGesture = null; hidePul
     if(state.staticMeta.collection_page_name) applyTitle(state.staticMeta.collection_page_name);
     if(state.staticMeta.collection_intro) $('collectionIntro').textContent = state.staticMeta.collection_intro;
     if(res.source === 'draft') showSourceTip('预览模式：显示管理后台的编辑稿（访客看到的仍是已发布内容）');
-    else if(res.source === 'json') showSourceTip('内容来源：本地 content.json');
+    else if(res.source === 'json') showSourceTip('内容来源：本地 content.json（版本 ' + (CONFIG.buildStamp || '?') + '）');
     else if(res.emptyLocal) showSourceTip('content.json 里还没有内容，暂时显示原站内容；在后台新增内容后重新导出覆盖即可');
     load(true);
   }).catch(function(){
     state.source = 'demo'; state.staticItems = localItems(); state.staticMeta = {};
     load(true);
   });
+  // 诊断面板：网址加 ?debug=1 查看当前页面实际加载的内容
+  if(/[?&]debug=1/.test(location.search)){
+    setTimeout(function(){
+      var adGrid = $('adGrid');
+      var info = [
+        '版本号：' + (CONFIG.buildStamp || '?'),
+        '内容源：' + state.source,
+        '广告条数：' + ((state.ads || []).length),
+        '广告区 class：' + (adGrid ? adGrid.className : '无'),
+        '广告卡 DOM 数：' + document.querySelectorAll('.ad-card').length,
+        '内容文件：' + CONFIG.contentJson + '?v=' + (CONFIG.buildStamp || '1'),
+        '广告1跳转：' + (((state.ads || [])[0] || {}).target_url || '无'),
+        '条目数：' + ((state.items || []).length)
+      ];
+      var box = document.createElement('pre');
+      box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;margin:0;padding:12px;border-radius:10px;background:rgba(16,20,34,.94);color:#7CFFB2;font:12px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-all;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+      box.textContent = info.join('\n');
+      document.body.appendChild(box);
+    }, 2500);
+  }
   if(CONFIG.forceLock && !isUnlocked()){
     document.body.classList.add('locked');
     openLayer($('lockLayer'));
