@@ -418,9 +418,9 @@ var CONFIG = {
   siteAddress: 'xs03.asia',     // 收藏弹窗复制的官网地址；留空则复制当前页面地址
   brandName: '',              // 填了就固定用它当站点标题（Hero 大标题 + 浏览器标签），留空则用接口返回的合集名
   ownNotice: true,            // true = 用下面这份公告文案；false = 用接口返回的公告
-  contentSource: 'auto',      // 内容源：'auto' 优先本地 content.json→原站接口→演示数据；'json' 只用本地；'api' 只用接口；'demo' 只用内置数据
+  contentSource: 'json',      // 内容源：'json' 只读本地 content.json（推荐，不会显示别人的内容）；'api' 只用接口；'demo' 只用内置演示数据
   contentJson: 'content.json',// 自己的内容文件，放在 index.html 同目录
-  buildStamp: '20261208a',   // 内容版本号：改了 content.json 就把这个数字 +1，浏览器会强制拉新文件
+  buildStamp: '20261209a',   // 内容版本号：改了 content.json 就把这个数字 +1，浏览器会强制拉新文件
   previewKey: 'collection_content_draft', // 管理后台草稿在 localStorage 的键名
   pageSize: 12,
   blockDesktop: false,
@@ -576,13 +576,20 @@ function staticSlice(list, page){
   return { success:true, items:slice, pagination:{ total:sorted.length, has_more:start + CONFIG.pageSize < sorted.length } };
 }
 /* ---------------- 内容源解析：本地 content.json → 管理后台草稿 → 原站接口 → 演示数据 ---------------- */
-function fetchJsonFile(url){
+function fetchJsonFile(url, tries){
+  tries = (tries === undefined) ? 2 : tries;
   // 加版本号，绕开浏览器/CDN 缓存，保证改了内容立刻生效
   var sep = url.indexOf('?') >= 0 ? '&' : '?';
   var full = url + sep + 'v=' + (CONFIG.buildStamp || '1');
   return fetch(full, { cache:'no-store' }).then(function(r){
     if(!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
+  }).catch(function(e){
+    if(tries > 0){
+      return new Promise(function(res){ setTimeout(res, 800); })
+        .then(function(){ return fetchJsonFile(url, tries - 1); });
+    }
+    throw e;
   });
 }
 function normalizeLocal(data){
@@ -627,14 +634,18 @@ function resolveSource(){
   }
   if(mode === 'demo') return Promise.resolve({ source:'demo', items:localItems(), meta:{} });
   if(mode === 'api') return Promise.resolve({ source:'api' });
-  if(mode === 'json') return fetchJsonFile(CONFIG.contentJson).then(function(r){
-    var d = normalizeLocal(r); return { source:'json', items:d.items, meta:d.meta };
-  });
-  return fetchJsonFile(CONFIG.contentJson).then(function(r){
-    var d = normalizeLocal(r);
-    if(!d.items.length) return { source:'api', meta:d.meta, emptyLocal:true };
-    return { source:'json', items:d.items, meta:d.meta };
-  }).catch(function(){ return { source:'api' }; });
+  if(mode === 'json' || mode === 'auto'){
+    // 只读本地内容文件：加载失败就明确报错，绝不回落到原站接口
+    // （回落会让访客看到别人的内容和别人的广告链接）
+    return fetchJsonFile(CONFIG.contentJson).then(function(r){
+      var d = normalizeLocal(r);
+      if(!d.items.length) return { source:'error', reason:'内容文件里没有内容' };
+      return { source:'json', items:d.items, meta:d.meta };
+    }).catch(function(err){
+      return { source:'error', reason:String((err && err.message) || err) };
+    });
+  }
+  return Promise.resolve({ source:'error', reason:'contentSource 配置有误' });
 }
 function fetchPage(page){
   if(state.source === 'api') return fetchRemote({ page:page });
@@ -1120,6 +1131,14 @@ document.addEventListener('touchcancel', function(){ pullGesture = null; hidePul
   $('collectionIntro').textContent = CONFIG.defaultIntro;
   applyBrandTexts();
   resolveSource().then(function(res){
+    if(res.source === 'error'){
+      showSourceTip('内容文件加载失败，请刷新重试');
+      grid.innerHTML = '<div class="state"><div class="icon">⚠️</div>内容文件加载失败，请刷新重试<br><br><button class="filter" id="retryButton" type="button">重新加载</button></div>';
+      countText.textContent = '加载失败';
+      var rb = $('retryButton');
+      if(rb) rb.onclick = function(){ location.reload(); };
+      return;
+    }
     state.source = res.source;
     if(res.source === 'api'){ state.staticItems = []; state.staticMeta = res.meta || {}; }
     else { state.staticItems = res.items || []; state.staticMeta = res.meta || {}; }
