@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>唐狮集团 DESSO 棉服</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #fff5f7; color: #333; min-height: 100vh; }
+.title-bar { background: linear-gradient(135deg, #ff5a8a, #ff8fab, #ffb3c6); color: #fff; text-align: center; padding: 36px 16px 30px; }
+.title-bar h1 { font-size: 28px; line-height: 1.35; letter-spacing: 1px; }
+.main { max-width: 560px; margin: 0 auto; padding: 32px 20px; text-align: center; }
+.code-box { border: 2px dashed #ff5a8a; border-radius: 12px; background: #fff; padding: 28px 16px; margin: 0 auto 20px; }
+#taobao-code { font-size: 22px; font-weight: 700; word-break: break-all; color: #d6336c; line-height: 1.5; user-select: all; }
+.tip { font-size: 15px; color: #666; line-height: 1.7; margin-bottom: 24px; }
+#copy-btn { display: block; width: 100%; background: #1677ff; color: #fff; border: none; border-radius: 999px; padding: 18px 24px; font-size: 20px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(22, 119, 255, 0.35); }
+#copy-btn:active { transform: scale(0.98); }
+#copy-msg { display: none; margin-top: 18px; font-size: 16px; color: #1677ff; font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="title-bar">
+<h1>唐狮集团 DESSO 棉服</h1>
+</header>
+<main class="main">
+<div class="code-box">
+<p id="taobao-code">6$kbOY6mq5oki$:// CZ3148</p>
+</div>
+<p class="tip">复制上方淘口令，打开淘宝即可识别<br>也可以点击下方按钮一键复制口令，再打开淘宝。</p>
+<button id="copy-btn" type="button">点我去淘宝打开</button>
+<p id="copy-msg" role="status" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  var btn = document.getElementById('copy-btn');
+  var msg = document.getElementById('copy-msg');
+  function showSuccess() {
+    msg.textContent = '已复制口令，打开淘宝即可识别';
+    msg.style.display = 'block';
+  }
+  function fallbackCopy(text) {
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+  btn.addEventListener('click', function () {
+    var text = document.getElementById('taobao-code').textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showSuccess).catch(function () {
+        if (fallbackCopy(text)) { showSuccess(); }
+      });
+    } else if (fallbackCopy(text)) {
+      showSuccess();
+    }
+  });
+})();
+</script>
+</body>
+</html>
